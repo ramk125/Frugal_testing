@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Quiz — Timer & Results</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section id="setup" class="card">
+      <h1>Dynamic Quiz</h1>
+      <div class="controls">
+        <label>
+          Category
+          <select id="categorySelect">
+            <option value="All">All</option>
+            <option value="General">General</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+          </select>
+        </label>
+        <label>
+          Difficulty
+          <select id="difficultySelect">
+            <option value="All">All</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </label>
+      </div>
+      <div class="controls">
+        <label>
+          Questions
+          <input type="number" id="numQuestions" min="1" max="20" value="5" />
+        </label>
+        <button id="startBtn" class="primary">Start Quiz</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="top-row">
+        <div id="progress">Question <span id="current">1</span>/<span id="total">5</span></div>
+        <div id="timer" class="timer">00:00</div>
+      </div>
+
+      <div id="questionContainer" class="question-area">
+        <h2 id="questionText">Question text</h2>
+        <ul id="optionsList" class="options"></ul>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="prevBtn" class="muted">Previous</button>
+        <button id="submitBtn" class="primary">Submit Answer</button>
+      </div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Result Analysis</h2>
+      <div class="summary">
+        <div>Total Score: <strong id="score">0</strong></div>
+        <div>Correct: <strong id="correctCount">0</strong></div>
+        <div>Incorrect: <strong id="incorrectCount">0</strong></div>
+        <div>Total Time: <strong id="totalTime">0s</strong></div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Correct vs Incorrect</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Time Spent per Question (s)</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="details">
+        <h3>Per-question breakdown</h3>
+        <table id="breakdownTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Your Answer</th>
+              <th>Correct Answer</th>
+              <th>Time (s)</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="controls">
+        <button id="retryBtn" class="primary">Retry</button>
+        <button id="backBtn" class="muted">Back to Setup</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
